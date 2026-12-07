@@ -1,15 +1,17 @@
 
-/* =================================
-   GAMER UNIVERS - DESIGN PRINCIPAL
-================================= */
+/* =====================================
+   GAMER UNIVERS - THEME VERT ET BLANC
+===================================== */
 
 :root {
-  --background: #080812;
-  --surface: #11111f;
-  --blue: #258bff;
-  --purple: #963cff;
+  --green: #087a3d;
+  --green-light: #12a85a;
+  --green-dark: #064d2a;
   --white: #ffffff;
-  --muted: #aaaabc;
+  --background: #f5faf6;
+  --surface: #ffffff;
+  --text: #14251b;
+  --muted: #647568;
 }
 
 * {
@@ -23,218 +25,295 @@ html {
 body {
   margin: 0;
   background: var(--background);
-  color: var(--white);
+  color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
   overflow-x: hidden;
 }
 
-/* NAVIGATION */
-
 header {
-  background: rgba(8, 8, 18, 0.96);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(90, 100, 255, 0.25);
-  box-shadow: 0 5px 25px rgba(37, 139, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 20px 6%;
+  background: rgba(255,255,255,.97);
+  border-bottom: 2px solid #e1f0e5;
+  box-shadow: 0 4px 20px rgba(0,80,35,.07);
 }
 
 .logo {
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 900;
+  color: var(--green);
   letter-spacing: 1px;
-  text-shadow: 0 0 15px rgba(37, 139, 255, 0.5);
 }
 
-.logo span {
-  color: var(--purple);
+.logo span,
+.hero h1 span,
+.section-title span {
+  color: var(--green-light);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 nav a {
-  transition: color 0.3s ease;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .3s;
 }
 
 nav a:hover {
-  color: var(--blue);
+  color: var(--green-light);
 }
-
-/* ACCUEIL CINÉMATOGRAPHIQUE */
 
 .hero {
-  position: relative;
-  min-height: 650px;
-  overflow: hidden;
-  background-position: center;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 7%;
+  color: white;
+  background:
+    linear-gradient(120deg, rgba(3,65,31,.92), rgba(8,122,61,.82)),
+    url("https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600") center/cover;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 50% 45%,
-    rgba(90, 50, 255, 0.15),
-    transparent 55%);
-  pointer-events: none;
+.hero-content {
+  max-width: 850px;
+  animation: appear 1s ease;
 }
 
 .hero h1 {
-  filter: drop-shadow(0 0 22px rgba(80, 150, 255, 0.35));
-  animation: appear 1.2s ease;
+  font-size: clamp(42px, 8vw, 76px);
+  margin: 15px 0;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #8df0ae;
 }
 
 .hero p {
-  font-size: 16px;
-  max-width: 600px;
+  font-size: 17px;
+  line-height: 1.7;
 }
-
-/* BOUTONS */
 
 .btn,
 .action {
-  transition: all 0.3s ease;
-}
-
-.btn {
-  box-shadow: 0 0 20px rgba(80, 80, 255, 0.3);
+  display: inline-block;
+  padding: 14px 24px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
 }
 
 .btn:hover,
 .action:hover {
+  background: var(--green-light);
   transform: translateY(-3px);
-  box-shadow: 0 0 25px rgba(130, 70, 255, 0.5);
+  box-shadow: 0 8px 20px rgba(8,122,61,.2);
 }
 
-/* SECTIONS */
-
 section {
-  position: relative;
+  padding: 75px 7%;
+  scroll-margin-top: 85px;
 }
 
 .section-title {
-  font-size: clamp(26px, 5vw, 38px);
+  font-size: clamp(27px, 5vw, 40px);
   font-weight: 900;
-  letter-spacing: -1px;
-}
-
-.section-title span {
-  background: linear-gradient(90deg, #38bdf8, #a855f7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--green-dark);
 }
 
 .subtitle {
-  line-height: 1.7;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 750px;
 }
 
-/* CARTES */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
 
 .card {
-  background: linear-gradient(145deg, #151528, #0d0d19);
-  border: 1px solid rgba(110, 100, 255, 0.22);
-  border-radius: 16px;
-  transition: transform 0.35s, border-color 0.35s;
+  overflow: hidden;
+  background: white;
+  border-radius: 15px;
+  border: 1px solid #e2eee5;
+  box-shadow: 0 8px 25px rgba(0,70,30,.07);
+  transition: .3s;
 }
 
 .card:hover {
-  border-color: var(--purple);
-  transform: translateY(-7px);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,100,45,.13);
 }
 
 .card img {
   display: block;
-  transition: transform 0.5s;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
 }
 
-.card:hover img {
-  transform: scale(1.04);
+.card-content {
+  padding: 22px;
 }
 
 .card-content h3 {
-  font-size: 19px;
+  color: var(--green-dark);
 }
 
 .price {
-  font-size: 18px;
+  color: var(--green);
+  font-weight: bold;
 }
-
-/* MUSIQUE */
 
 .music-box {
-  background:
-    linear-gradient(120deg,
-    rgba(37, 139, 255, 0.12),
-    rgba(150, 60, 255, 0.12)),
-    #11111f;
-  border-radius: 18px;
+  background: white;
   padding: 30px;
-  box-shadow: 0 0 30px rgba(80, 60, 255, 0.08);
+  border-radius: 15px;
+  border-left: 5px solid var(--green);
+  box-shadow: 0 8px 25px rgba(0,70,30,.07);
 }
 
-/* HISTOIRE */
+.music-box audio {
+  width: 100%;
+  margin-top: 15px;
+}
 
 .about {
-  background:
-    radial-gradient(ellipse at center,
-    rgba(100, 60, 200, 0.15),
-    transparent 70%),
-    #101020;
-  border-top: 1px solid #292944;
-  border-bottom: 1px solid #292944;
+  background: #eaf6ed;
 }
-
-/* BOUTIQUE */
 
 #boutique {
-  background: linear-gradient(
-    180deg,
-    #080812,
-    #101020
-  );
+  background: #f0f8f2;
 }
 
-#boutique .card {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+#communaute {
+  text-align: center;
+  background: white;
 }
 
-/* PIED DE PAGE */
+#actualites {
+  background: #f5faf6;
+}
+
+/* SECTION DES DONS */
+
+.donation-section {
+  background: linear-gradient(135deg, #064d2a, #0b984b);
+  color: white;
+  text-align: center;
+}
+
+.donation-section .section-title,
+.donation-section .section-title span {
+  color: white;
+}
+
+.donation-section .subtitle {
+  color: #e0f7e7;
+  margin: 0 auto;
+}
+
+.donation-content {
+  max-width: 850px;
+  margin: auto;
+}
+
+.donation-label {
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #baf5cc;
+}
+
+.donation-card {
+  margin: 35px auto 0;
+  max-width: 550px;
+  padding: 35px 25px;
+  background: white;
+  color: var(--text);
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.15);
+}
+
+.donation-heart {
+  font-size: 55px;
+}
+
+.donation-card h3 {
+  color: var(--green-dark);
+  font-size: 25px;
+}
+
+.donation-card p {
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.donation-button {
+  margin-top: 15px;
+  background: var(--green);
+  width: 100%;
+}
+
+.donation-thanks {
+  font-weight: bold;
+  margin-top: 22px;
+}
 
 footer {
-  border-top: 1px solid rgba(130, 80, 255, 0.3);
-  background: #05050c;
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--green-dark);
+  color: white;
 }
 
 footer strong {
-  font-size: 22px;
+  font-size: 25px;
   letter-spacing: 2px;
 }
-
-/* ANIMATIONS */
 
 @keyframes appear {
   from {
     opacity: 0;
     transform: translateY(25px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* ADAPTATION MOBILE */
-
-@media (max-width: 700px) {
-
+@media(max-width: 700px) {
   header {
-    padding: 15px 5%;
-  }
-
-  .logo {
-    font-size: 21px;
+    justify-content: center;
+    padding: 16px;
   }
 
   nav {
-    gap: 18px;
+    justify-content: center;
+    gap: 13px;
   }
 
   nav a {
@@ -242,16 +321,8 @@ footer strong {
   }
 
   .hero {
-    min-height: 520px;
-    padding: 50px 18px;
-  }
-
-  .hero h1 {
-    font-size: 42px;
-  }
-
-  .hero p {
-    font-size: 14px;
+    min-height: 480px;
+    padding: 45px 20px;
   }
 
   section {
@@ -261,21 +332,10 @@ footer strong {
   .grid {
     grid-template-columns: 1fr;
   }
-
-  .card img {
-    height: 220px;
-  }
-
-  .music-box {
-    padding: 22px;
-  }
 }
 
-/* ACCESSIBILITÉ */
-
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
   }
