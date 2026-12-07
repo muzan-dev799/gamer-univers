@@ -1,21 +1,26 @@
 
-// ======================================
-// GAMER UNIVERS - JAVASCRIPT PRINCIPAL
-// ======================================
+const donationNumber = "789114246";
 
-// Menu mobile
+function contactShop(product) {
+  alert(
+    "Merci pour ton intérêt pour " + product +
+    " ! Les commandes seront bientôt disponibles."
+  );
+}
+
+function showDonationInfo() {
+  const message =
+    "❤️ MERCI DE SOUTENIR GAMER UNIVERS !\n\n" +
+    "Tu peux choisir ton moyen de transfert :\n\n" +
+    "WAVE : " + donationNumber + "\n" +
+    "ORANGE MONEY : " + donationNumber + "\n\n" +
+    "Choisis librement le montant de ton don.\n" +
+    "Après le transfert, merci pour ton soutien !";
+
+  alert(message);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const navigation = document.querySelector("nav");
-
-  if (navigation) {
-    navigation.addEventListener("click", function (event) {
-      if (event.target.tagName === "A") {
-        navigation.classList.remove("menu-ouvert");
-      }
-    });
-  }
-
-  // Animation d'apparition des sections
   const sections = document.querySelectorAll("main section");
 
   if ("IntersectionObserver" in window) {
@@ -31,17 +36,5 @@ document.addEventListener("DOMContentLoaded", function () {
     sections.forEach(function (section) {
       observer.observe(section);
     });
-  } else {
-    sections.forEach(function (section) {
-      section.classList.add("visible");
-    });
   }
 });
-
-// Message de commande boutique
-function contactShop(product) {
-  alert(
-    "Merci pour ton intérêt pour " + product +
-    " ! Les commandes GAMER UNIVERS seront bientôt disponibles."
-  );
-}
