@@ -1,1 +1,282 @@
 
+/* =================================
+   GAMER UNIVERS - DESIGN PRINCIPAL
+================================= */
+
+:root {
+  --background: #080812;
+  --surface: #11111f;
+  --blue: #258bff;
+  --purple: #963cff;
+  --white: #ffffff;
+  --muted: #aaaabc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+header {
+  background: rgba(8, 8, 18, 0.96);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(90, 100, 255, 0.25);
+  box-shadow: 0 5px 25px rgba(37, 139, 255, 0.08);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 0 15px rgba(37, 139, 255, 0.5);
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+nav a {
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+/* ACCUEIL CINÉMATOGRAPHIQUE */
+
+.hero {
+  position: relative;
+  min-height: 650px;
+  overflow: hidden;
+  background-position: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%,
+    rgba(90, 50, 255, 0.15),
+    transparent 55%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  filter: drop-shadow(0 0 22px rgba(80, 150, 255, 0.35));
+  animation: appear 1.2s ease;
+}
+
+.hero p {
+  font-size: 16px;
+  max-width: 600px;
+}
+
+/* BOUTONS */
+
+.btn,
+.action {
+  transition: all 0.3s ease;
+}
+
+.btn {
+  box-shadow: 0 0 20px rgba(80, 80, 255, 0.3);
+}
+
+.btn:hover,
+.action:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(130, 70, 255, 0.5);
+}
+
+/* SECTIONS */
+
+section {
+  position: relative;
+}
+
+.section-title {
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.section-title span {
+  background: linear-gradient(90deg, #38bdf8, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  line-height: 1.7;
+}
+
+/* CARTES */
+
+.card {
+  background: linear-gradient(145deg, #151528, #0d0d19);
+  border: 1px solid rgba(110, 100, 255, 0.22);
+  border-radius: 16px;
+  transition: transform 0.35s, border-color 0.35s;
+}
+
+.card:hover {
+  border-color: var(--purple);
+  transform: translateY(-7px);
+}
+
+.card img {
+  display: block;
+  transition: transform 0.5s;
+}
+
+.card:hover img {
+  transform: scale(1.04);
+}
+
+.card-content h3 {
+  font-size: 19px;
+}
+
+.price {
+  font-size: 18px;
+}
+
+/* MUSIQUE */
+
+.music-box {
+  background:
+    linear-gradient(120deg,
+    rgba(37, 139, 255, 0.12),
+    rgba(150, 60, 255, 0.12)),
+    #11111f;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 0 30px rgba(80, 60, 255, 0.08);
+}
+
+/* HISTOIRE */
+
+.about {
+  background:
+    radial-gradient(ellipse at center,
+    rgba(100, 60, 200, 0.15),
+    transparent 70%),
+    #101020;
+  border-top: 1px solid #292944;
+  border-bottom: 1px solid #292944;
+}
+
+/* BOUTIQUE */
+
+#boutique {
+  background: linear-gradient(
+    180deg,
+    #080812,
+    #101020
+  );
+}
+
+#boutique .card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* PIED DE PAGE */
+
+footer {
+  border-top: 1px solid rgba(130, 80, 255, 0.3);
+  background: #05050c;
+}
+
+footer strong {
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ADAPTATION MOBILE */
+
+@media (max-width: 700px) {
+
+  header {
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  nav {
+    gap: 18px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding: 50px 18px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card img {
+    height: 220px;
+  }
+
+  .music-box {
+    padding: 22px;
+  }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
