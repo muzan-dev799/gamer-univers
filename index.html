@@ -2,387 +2,192 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080812">
-<title>GAMER UNIVERS | Your Gaming World</title>
-<meta name="description" content="Bienvenue dans GAMER UNIVERS, ton univers gaming, multimédia et communauté.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080812">
+  <title>GAMER UNIVERS</title>
+  <meta name="description" content="GAMER UNIVERS : musique, photos, vidéos, actualités, communauté et boutique gaming.">
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: #080812;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,8,18,.95);
-  border-bottom: 1px solid #252545;
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: 900;
-  color: #62aaff;
-  letter-spacing: 1px;
-}
-
-.logo span {
-  color: #a855f7;
-}
-
-nav {
-  display: flex;
-  gap: 20px;
-}
-
-nav a {
-  color: #ddd;
-  text-decoration: none;
-  font-size: 13px;
-}
-
-nav a:hover {
-  color: #7b8cff;
-}
-
-.hero {
-  min-height: 570px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 60px 20px;
-  background:
-  linear-gradient(rgba(5,5,20,.65),rgba(5,5,20,.95)),
-  url("https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600");
-  background-size: cover;
-  background-position: center;
-}
-
-.hero small {
-  color: #a78bfa;
-  letter-spacing: 4px;
-  margin-bottom: 20px;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 8vw, 76px);
-  font-weight: 900;
-  background: linear-gradient(90deg,#38bdf8,#a855f7);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.hero p {
-  max-width: 550px;
-  color: #ccc;
-  line-height: 1.7;
-  margin: 22px 0;
-}
-
-.btn {
-  display: inline-block;
-  padding: 14px 28px;
-  border-radius: 30px;
-  background: linear-gradient(90deg,#2563eb,#9333ea);
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-section {
-  padding: 75px 7%;
-}
-
-.section-title {
-  font-size: 30px;
-  margin-bottom: 15px;
-}
-
-.section-title span {
-  color: #8b5cf6;
-}
-
-.subtitle {
-  color: #999;
-  margin-bottom: 35px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 22px;
-}
-
-.card {
-  background: #11111f;
-  border: 1px solid #292944;
-  border-radius: 15px;
-  overflow: hidden;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: #7958ef;
-}
-
-.card img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-}
-
-.card-content {
-  padding: 20px;
-}
-
-.card h3 {
-  margin-bottom: 10px;
-}
-
-.card p {
-  color: #aaa;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.price {
-  color: #65b7ff;
-  font-weight: bold;
-  margin: 14px 0;
-}
-
-.action {
-  display: inline-block;
-  padding: 10px 16px;
-  border: 1px solid #7655ed;
-  border-radius: 8px;
-  color: white;
-  background: #25203e;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.about {
-  background: #101020;
-  text-align: center;
-}
-
-.about p {
-  color: #bbb;
-  max-width: 650px;
-  margin: auto;
-  line-height: 1.9;
-}
-
-.music-box {
-  padding: 30px;
-  background: #141426;
-  border: 1px solid #353555;
-  border-radius: 15px;
-}
-
-.music-box p {
-  color: #aaa;
-  margin-top: 10px;
-}
-
-footer {
-  text-align: center;
-  padding: 35px 15px;
-  background: #05050c;
-  border-top: 1px solid #292944;
-  color: #888;
-  line-height: 2;
-}
-
-footer strong {
-  color: #9b80ff;
-}
-
-@media(max-width:700px) {
-  header {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  nav {
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 5px;
-    justify-content: flex-start;
-  }
-
-  nav a {
-    white-space: nowrap;
-  }
-
-  .hero {
-    min-height: 500px;
-  }
-
-  section {
-    padding: 55px 6%;
-  }
-}
-</style>
+  <!-- Connexion du fichier CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-  <div class="logo">GAMER <span>UNIVERS</span></div>
+  <header>
+    <div class="logo">GAMER <span>UNIVERS</span></div>
 
-  <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#musique">Musique</a>
-    <a href="#photos">Photos</a>
-    <a href="#videos">Vidéos</a>
-    <a href="#histoire">Histoire</a>
-    <a href="#boutique">Boutique</a>
-  </nav>
-</header>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#musique">Musique</a>
+      <a href="#photos">Photos</a>
+      <a href="#videos">Vidéos</a>
+      <a href="#histoire">Histoire</a>
+      <a href="#boutique">Boutique</a>
+    </nav>
+  </header>
 
-<main>
-
-<section class="hero" id="accueil">
-  <small>WELCOME TO MY WORLD</small>
-  <h1>GAMER UNIVERS</h1>
-  <p>
-    Bienvenue dans mon univers.
-    Découvre mes vidéos, mes créations,
-    ma musique, mon parcours et ma communauté gaming.
-  </p>
-  <a class="btn" href="#boutique">Explorer l'univers</a>
-</section>
-
-<section id="musique">
-  <h2 class="section-title">Mon univers <span>musical</span></h2>
-  <p class="subtitle">Mes sons et mes créations musicales.</p>
-  <div class="music-box">
-    <h3>🎧 GAMER UNIVERS MUSIC</h3>
-    <p>Notre espace musical arrive bientôt.</p>
-    <p>Les morceaux seront disponibles ici.</p>
-  </div>
-</section>
-
-<section id="photos">
-  <h2 class="section-title">Galerie <span>Photos</span></h2>
-  <p class="subtitle">Les images de mon univers gaming.</p>
-  <div class="grid">
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Gaming">
-      <div class="card-content"><h3>Gaming World</h3><p>Mon univers de jeu.</p></div>
-    </div>
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600" alt="Setup gaming">
-      <div class="card-content"><h3>Gaming Setup</h3><p>Technologie et passion.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="videos">
-  <h2 class="section-title">Mes <span>Vidéos</span></h2>
-  <p class="subtitle">Retrouve mes contenus et découvertes gaming.</p>
-  <div class="music-box">
-    <h3>▶️ GAMER UNIVERS TV</h3>
-    <p>Mes vidéos TikTok et mes prochaines publications seront présentées ici.</p>
-    <a class="btn" href="https://www.tiktok.com/" target="_blank">Découvrir TikTok</a>
-  </div>
-</section>
-
-<section class="about" id="histoire">
-  <h2 class="section-title">Mon <span>Histoire</span></h2>
-  <p>
-    GAMER UNIVERS est un projet consacré à la passion
-    du gaming, à la création de contenu et au partage.
-    Un univers où les jeux, la technologie et les
-    communautés se rencontrent.
-  </p>
-</section>
-
-<section id="boutique">
-  <h2 class="section-title">GAMER <span>SHOP</span></h2>
-  <p class="subtitle">Notre future boutique de vêtements et accessoires.</p>
-
-  <div class="grid">
-
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600" alt="Sweat">
-      <div class="card-content">
-        <h3>Sweat Gaming</h3>
-        <p>Vêtement édition GAMER UNIVERS.</p>
-        <div class="price">Prix à définir</div>
-        <button class="action" onclick="contactShop('Sweat Gaming')">Commander</button>
+  <main>
+    <!-- ACCUEIL -->
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+        <p>BIENVENUE DANS MON UNIVERS</p>
+        <h1>GAMER <span>UNIVERS</span></h1>
+        <p>
+          Un espace dédié aux jeux vidéo, à la musique,
+          aux vidéos, aux actualités et à toute notre communauté.
+        </p>
+        <a class="btn" href="#communaute">Rejoindre la communauté</a>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="T-shirt">
-      <div class="card-content">
-        <h3>T-shirt Gaming</h3>
-        <p>Style et passion gaming.</p>
-        <div class="price">Prix à définir</div>
-        <button class="action" onclick="contactShop('T-shirt Gaming')">Commander</button>
+    <!-- MUSIQUE -->
+    <section id="musique">
+      <h2 class="section-title">Mon univers <span>musical</span></h2>
+      <p class="subtitle">Retrouve ici mes musiques et mes découvertes.</p>
+
+      <div class="music-box">
+        <h3>Lecteur musical</h3>
+        <p>La musique sera ajoutée ici.</p>
+        <audio controls>
+          <source src="" type="audio/mpeg">
+          Ton navigateur ne prend pas en charge la lecture audio.
+        </audio>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Casque">
-      <div class="card-content">
-        <h3>Casque Gaming</h3>
-        <p>Accessoires pour joueurs.</p>
-        <div class="price">Prix à définir</div>
-        <button class="action" onclick="contactShop('Casque Gaming')">Commander</button>
+    <!-- PHOTOS -->
+    <section id="photos">
+      <h2 class="section-title">Galerie <span>Photos</span></h2>
+      <p class="subtitle">Quelques images de mon univers gaming.</p>
+
+      <div class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900" alt="Équipement gaming">
+          <div class="card-content">
+            <h3>Gaming</h3>
+            <p>La passion du jeu vidéo.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900" alt="Jeu vidéo">
+          <div class="card-content">
+            <h3>Jeux vidéo</h3>
+            <p>Découverte et divertissement.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=900" alt="Installation gaming">
+          <div class="card-content">
+            <h3>Univers numérique</h3>
+            <p>Bienvenue dans mon monde.</p>
+          </div>
+        </article>
       </div>
-    </div>
+    </section>
 
-  </div>
-  <p style="color:#999;margin-top:25px">
-    Livraison disponible à Dakar. Prix et disponibilité à confirmer.
-  </p>
-</section>
+    <!-- VIDÉOS -->
+    <section id="videos">
+      <h2 class="section-title">Mes <span>Vidéos</span></h2>
+      <p class="subtitle">
+        Retrouve mes présentations, tutoriels et découvertes gaming.
+      </p>
 
-<section id="communaute">
-  <h2 class="section-title">Notre <span>Communauté</span></h2>
-  <p class="subtitle">Rejoins l'univers GAMER UNIVERS.</p>
-  <a class="btn" href="https://discord.com/" target="_blank">Rejoindre Discord</a>
-</section>
+      <div class="card">
+        <div class="card-content">
+          <h3>Mes contenus TikTok</h3>
+          <p>Retrouve mes dernières vidéos sur mon profil.</p>
+          <a class="btn" href="https://www.tiktok.com/" target="_blank" rel="noopener">
+            Voir les vidéos
+          </a>
+        </div>
+      </div>
+    </section>
 
-</main>
+    <!-- HISTOIRE -->
+    <section class="about" id="histoire">
+      <h2 class="section-title">Mon <span>Histoire</span></h2>
+      <p class="subtitle">
+        GAMER UNIVERS est un projet créé pour rassembler les passionnés
+        de jeux vidéo, partager des découvertes, présenter des contenus
+        et construire une grande communauté.
+      </p>
+    </section>
 
-<footer>
-  <strong>GAMER UNIVERS</strong><br>
-  YOUR WORLD. YOUR CONTENT. YOUR UNIVERSE.<br>
-  © 2026 GAMER UNIVERS - Tous droits réservés.
-</footer>
+    <!-- BOUTIQUE -->
+    <section id="boutique">
+      <h2 class="section-title">La <span>Boutique</span></h2>
+      <p class="subtitle">
+        Découvre prochainement nos vêtements et accessoires gaming.
+      </p>
 
-<script>
-function contactShop(product) {
-  alert("Merci pour ton intérêt ! " + product +
-  ". Notre système de commandes sera bientôt disponible.");
-}
-</script>
+      <div class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900" alt="Sweat">
+          <div class="card-content">
+            <h3>Sweat GAMER</h3>
+            <p class="price">Prix à définir (FCFA)</p>
+            <button class="action" onclick="contactShop('Sweat GAMER')">Commander</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900" alt="T-shirt">
+          <div class="card-content">
+            <h3>T-shirt GAMER</h3>
+            <p class="price">Prix à définir (FCFA)</p>
+            <button class="action" onclick="contactShop('T-shirt GAMER')">Commander</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1599669454699-248893623440?w=900" alt="Casque audio">
+          <div class="card-content">
+            <h3>Casque Gaming</h3>
+            <p class="price">Prix à définir (FCFA)</p>
+            <button class="action" onclick="contactShop('Casque Gaming')">Commander</button>
+          </div>
+        </article>
+      </div>
+
+      <p>Livraison prévue à Dakar. Paiement : Wave, Orange Money ou à la livraison, selon les modalités disponibles.</p>
+    </section>
+
+    <!-- COMMUNAUTÉ -->
+    <section id="communaute">
+      <h2 class="section-title">Notre <span>Communauté</span></h2>
+      <p class="subtitle">
+        Rejoins les passionnés de GAMER UNIVERS et reste connecté.
+      </p>
+
+      <a class="btn" href="https://discord.com/" target="_blank" rel="noopener">
+        Rejoindre Discord
+      </a>
+    </section>
+
+    <!-- ACTUALITÉS -->
+    <section id="actualites">
+      <h2 class="section-title">Les <span>Actualités</span></h2>
+      <p class="subtitle">
+        Les nouveautés et annonces de GAMER UNIVERS seront publiées ici.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>GAMER UNIVERS</strong>
+    <p>La passion du gaming nous rassemble.</p>
+    <p>© 2026 GAMER UNIVERS - Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    function contactShop(product) {
+      alert("Merci pour ton intérêt pour " + product +
+        ". Les commandes seront bientôt disponibles.");
+    }
+  </script>
 
 </body>
 </html>
