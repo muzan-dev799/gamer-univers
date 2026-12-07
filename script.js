@@ -1,106 +1,98 @@
-
 const donationNumber = "789114246";
 
 function contactShop(product) {
-  alert(
-    "Merci pour ton intérêt pour " + product +
-    " ! Les commandes seront bientôt disponibles."
-  );
+  alert("Merci pour ton intérêt pour " + product +
+    " ! Les commandes seront bientôt disponibles.");
 }
 
 function showDonationInfo() {
-  const card = document.querySelector(".donation-card");
-  if (!card) return;
+  let panel = document.getElementById("donation-panel");
 
-  let panel = document.getElementById("donation-details");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "donation-panel";
 
-  if (panel) {
-    panel.hidden = !panel.hidden;
-    return;
+    panel.style.cssText = `
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      background:rgba(0,0,0,0.75);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    `;
+
+    panel.innerHTML = `
+      <div style="
+        background:white;
+        color:#173b28;
+        width:100%;
+        max-width:380px;
+        padding:28px;
+        border-radius:18px;
+        text-align:center;
+        font-family:Arial,sans-serif;
+      ">
+        <h2 style="color:#168044;">❤️ Soutenir GAMER UNIVERS</h2>
+        <p>Choisis ton application et effectue librement le transfert.</p>
+
+        <div style="
+          background:#e9f8ee;
+          padding:15px;
+          border-radius:12px;
+          margin:18px 0;
+        ">
+          <h3>WAVE</h3>
+          <p style="font-size:22px;font-weight:bold;">${donationNumber}</p>
+          <h3>ORANGE MONEY</h3>
+          <p style="font-size:22px;font-weight:bold;">${donationNumber}</p>
+          <button id="copy-donation-number" style="
+            background:#168044;
+            color:white;
+            border:0;
+            padding:12px 20px;
+            border-radius:8px;
+            font-weight:bold;
+            cursor:pointer;
+          ">Copier le numéro</button>
+        </div>
+
+        <p>Tu choisis le montant que tu souhaites offrir.</p>
+        <p style="font-size:13px;">Merci pour ton soutien ! 💚</p>
+
+        <button id="close-donation" style="
+          background:#173b28;
+          color:white;
+          border:0;
+          padding:12px 25px;
+          border-radius:8px;
+          cursor:pointer;
+        ">Fermer</button>
+      </div>
+    `;
+
+    document.body.appendChild(panel);
+
+    document.getElementById("close-donation").onclick = function () {
+      panel.remove();
+    };
+
+    document.getElementById("copy-donation-number").onclick = async function () {
+      try {
+        await navigator.clipboard.writeText(donationNumber);
+        this.textContent = "Numéro copié !";
+      } catch (error) {
+        alert("Copie impossible. Voici le numéro : " + donationNumber);
+      }
+    };
+
+    panel.addEventListener("click", function (event) {
+      if (event.target === panel) {
+        panel.remove();
+      }
+    });
   }
-
-  const style = document.createElement("style");
-  style.textContent = `
-    #donation-details {
-      margin-top: 20px;
-      padding: 20px;
-      border-radius: 14px;
-      background: #ffffff;
-      color: #17452b;
-      text-align: center;
-    }
-    #donation-details .payment-method {
-      margin: 12px 0;
-      padding: 14px;
-      border: 1px solid #d6eadc;
-      border-radius: 10px;
-    }
-    #donation-details button {
-      margin-top: 10px;
-      padding: 10px 16px;
-      border: 0;
-      border-radius: 8px;
-      background: #087a3d;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    #donation-details .copy-message {
-      margin-top: 10px;
-      font-size: 14px;
-    }
-  `;
-  document.head.appendChild(style);
-
-  panel = document.createElement("div");
-  panel.id = "donation-details";
-
-  panel.innerHTML = `
-    <h3>❤️ Merci de soutenir GAMER UNIVERS !</h3>
-    <p>Choisis ton moyen de transfert et le montant que tu souhaites offrir.</p>
-
-    <div class="payment-method">
-      <strong>WAVE</strong>
-      <p class="donation-number">${donationNumber}</p>
-    </div>
-
-    <div class="payment-method">
-      <strong>ORANGE MONEY</strong>
-      <p class="donation-number">${donationNumber}</p>
-    </div>
-
-    <button type="button" id="copy-donation-number">
-      Copier le numéro
-    </button>
-
-    <p class="copy-message" id="copy-message">
-      Après avoir copié le numéro, ouvre ton application de paiement.
-      Choisis librement le montant de ton don.
-    </p>
-  `;
-
-  card.appendChild(panel);
-
-  document.getElementById("copy-donation-number").addEventListener("click", async function () {
-    const message = document.getElementById("copy-message");
-
-    try {
-      await navigator.clipboard.writeText(donationNumber);
-      message.textContent = "Numéro copié ! Merci pour ton soutien ❤️";
-    } catch (error) {
-      const field = document.createElement("textarea");
-      field.value = donationNumber;
-      document.body.appendChild(field);
-      field.select();
-
-      const copied = document.execCommand("copy");
-      field.remove();
-
-      message.textContent = copied
-        ? "Numéro copié ! Merci pour ton soutien ❤️"
-        : "Copie manuellement le numéro affiché.";
-    }
-  });
 }
 
 document.addEventListener("DOMContentLoaded", function () {
